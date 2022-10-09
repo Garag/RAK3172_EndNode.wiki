@@ -69,3 +69,6 @@ Using STM32CubeIDE (Version 1.9) to build an LoRaWAN EndNode. Some steps have to
 * "MX_USART2_UART_Init", "USART2", Enabled, Enabled
 * "MX_SUBGHZ_Init", "SUBGHZ", Enabled, Disabled
 * "MX_LoRaWAN_Init", "LORAWAN", Disabled, Disabled
+
+# Radio interface files
+For the radio hardware configuration you have to copy the files "radio_board_if.c", "radio_board_if.h" and "radio_conf.h" from the zip file https://downloads.rakwireless.com/LoRa/RAK3172/Firmware/RAK3172_Low_Level_Development.zip[RAK3172_Low_Level_Development.zip] to the subfolder "LoRaWAN\Target" and overwrite the existing files.
