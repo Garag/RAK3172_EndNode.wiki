@@ -1,0 +1,11 @@
+# RAK3172 LoRaWAN EndNode
+Using STM32CubeIDE (Version 1.9) to build an LoRaWAN EndNode. Some steps have to be made to get a working project.
+
+> * Start the STM32CubeIDE and create a new project (File -> New -> "STM32 Project"). Select the STM32WLE5CCU processor at the MCU Selector and click "Next".
+> * Enter a project name and click "Finish"
+> * Select the following options at "System Core" / "RCC"
+> ** "High Speed Clock (HSE)" -> "TCXO"
+> ** "Low Speed Clock (LSE)" -> "Crystal/Ceramic Resonator"
+> ** "Parameter Settings" / "System Paramters" / "Flash Latency(WS)" -> 2 WS (3 CPU cycle)
+> ** "Parameter Settings" / "Power Paramters" / "Power Regulator Voltage Scale" -> "Power Regulator Voltage Scale 1"
+> ** "NVIC Settings" / "RCC Interrupt" -> Enabled
