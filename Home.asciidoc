@@ -60,4 +60,12 @@ Using STM32CubeIDE (Version 1.9) to build an LoRaWAN EndNode. Some steps have to
 ## Code Generator
 * "Generated Files" / "Generate peripheral initialization as a pair of '.c/.h' files per peripheral" -> Enable
 
-## Advanced Settings
+## Advanced Settings / Generated Function Calls
+* "SystemClock_Config", "RCC", Disabled, Disabled
+* "MX_GPIO_Init", "GPIO", Disabled, Enabled
+* "MX_DMA_Init", "DMA", Enabled, Enabled
+* "MX_RTC_Init", "RTC", Enabled, Enabled
+* "MX_ADC_Init", "ADC", Enabled, Enabled
+* "MX_USART2_UART_Init", "USART2", Enabled, Enabled
+* "MX_SUBGHZ_Init", "SUBGHZ", Enabled, Disabled
+* "MX_LoRaWAN_Init", "LORAWAN", Disabled, Disabled
