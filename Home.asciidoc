@@ -10,53 +10,54 @@ Using STM32CubeIDE (Version 1.9) to build an LoRaWAN EndNode. Some steps have to
 * RTC_PREDIV_S -> "((1<<RTC_N_PREDIV_S)-1)"
 
 # Pinout & Configuration
-> * "System Core" / "RCC"
-> ** "High Speed Clock (HSE)" -> "TCXO"
-> ** "Low Speed Clock (LSE)" -> "Crystal/Ceramic Resonator"
-> ** "Parameter Settings" / "System Paramters" / "Flash Latency(WS)" -> 2 WS (3 CPU cycle)
-> ** "Parameter Settings" / "Power Paramters" / "Power Regulator Voltage Scale" -> "Power Regulator Voltage Scale 1"
-> ** "NVIC Settings" / "RCC Interrupt" -> Enabled
-> * "System Core" / "SYS"
-> ** "Timebase Source" -> "SysTick"
-> * "Timers" / "RTC"
-> ** "Activate Clock Source" -> "Enabled"
-> ** "Activate Calendar"
-> ** "Alarm A" -> "Internal Alarm A"
-> ** "Parameter Settings" / "General" / "Bin Mode" -> "Free running Binary mode"
-> ** "Parameter Settings" / "General" / "Asynchronius Predivider value" -> "RTC_PREDIV_A"
-> ** "Parameter Settings" / "Alarm A" / "Binary AutoControl" -> "RTC_ALARMSUBSECONDBIN_AUTOCLR_NO"
-> ** "NVIC Settings" / "RTC Tamper, RTC TimeStamp, LSECSS and RTC SSRU Interrupts" -> Enabled
-> ** "NVIC Settings" / "RTC Alarms (A and B) Interrupt" -> Enabled
-> * "Analog" / "ADC"
-> ** "Vrefint Channel" -> Enable
-> ** "Vbat Channel" -> Enable
-> * "Connectivity" / "SUBGHZ"
-> ** "Activated" -> Enable
-> ** "NVIC Settings" / "SUBGHZ Radio Interrupt" -> Enaled
-> * "Connectivity" / "USART2"
-> ** "Mode" -> "Asynchronous"
-> ** "Parameter Settings" / "Advanced Parameters" / "Fifo Mode" -> "Enable"
-> ** "DMA Settings" -> Add "USART2_TX", "DMA1 Channel 5"
-> ** "NVIC Settings" / "DMA1 Channel 5 Interrupt" -> Enabled, "Premption Priority"=2
-> ** "NVIC Settings" / "USART2 Interrupt" -> Enabled, "Premption Priority"=2
-> * "System Core" / "NVIC"
-> ** "DMA1 Channel 5 Interrupt" -> Select "Premption Priority" 2
-> ** "USART2 Interrupt" -> Select "Premption Priority" 2
-> * "Middleware" / "LORAWAN"
-> ** "LoRaWAN Application" / "Application selection" -> "End Node skeleton"
-> ** "LoRaWAN Application" / "lora_app" / "Transmission duty cycle" -> Select desired send interval in [ms]
-> ** "LoRaWAN middleware" / "lorawan_conf" / "Enable the context management storage" -> Enable
-> ** "LoRaWAN middleware" / "lorawan_conf" / "Select the LoRaWAN Link Layer specification version" -> "v1.0.3"
-> ** "LoRaWAN middleware" / "radio_board_if" / "TCXO support" -> Disable
-> ** "Platform Settings" / "ADC" -> "ADC:Vrefint Channel", "ADC"
-> ** "Platform Settings" / "USART" -> "USART:Asynchronous", "USART2"
-> ** "Platform Settings" / "RTC" -> "RTC:RTC Enabled", "RTC"
-> ** "LoRaWAN comissioning" / "se-identity" / "Static Device EUI" -> Enable
-> ** "LoRaWAN comissioning" / "se-identity" / "LoRaWAN device EUI" -> Enter device EUI from module label
-> ** "LoRaWAN comissioning" / "se-identity" / "App/Join EUI" -> Can be set to all "00", maybe given by join server
-> ** "LoRaWAN comissioning" / "se-identity" / "Network key" -> Use a generated AppKey from TTN
+* "System Core" / "RCC"
+** "High Speed Clock (HSE)" -> "TCXO"
+** "Low Speed Clock (LSE)" -> "Crystal/Ceramic Resonator"
+** "Parameter Settings" / "System Paramters" / "Flash Latency(WS)" -> 2 WS (3 CPU cycle)
+** "Parameter Settings" / "Power Paramters" / "Power Regulator Voltage Scale" -> "Power Regulator Voltage Scale 1"
+** "NVIC Settings" / "RCC Interrupt" -> Enabled
+* "System Core" / "SYS"
+** "Timebase Source" -> "SysTick"
+* "Timers" / "RTC"
+** "Activate Clock Source" -> "Enabled"
+** "Activate Calendar"
+** "Alarm A" -> "Internal Alarm A"
+** "Parameter Settings" / "General" / "Bin Mode" -> "Free running Binary mode"
+** "Parameter Settings" / "General" / "Asynchronius Predivider value" -> "RTC_PREDIV_A"
+** "Parameter Settings" / "Alarm A" / "Binary AutoControl" -> "RTC_ALARMSUBSECONDBIN_AUTOCLR_NO"
+** "NVIC Settings" / "RTC Tamper, RTC TimeStamp, LSECSS and RTC SSRU Interrupts" -> Enabled
+** "NVIC Settings" / "RTC Alarms (A and B) Interrupt" -> Enabled
+* "Analog" / "ADC"
+** "Vrefint Channel" -> Enable
+** "Vbat Channel" -> Enable
+* "Connectivity" / "SUBGHZ"
+** "Activated" -> Enable
+** "NVIC Settings" / "SUBGHZ Radio Interrupt" -> Enaled
+* "Connectivity" / "USART2"
+** "Mode" -> "Asynchronous"
+** "Parameter Settings" / "Advanced Parameters" / "Fifo Mode" -> "Enable"
+** "DMA Settings" -> Add "USART2_TX", "DMA1 Channel 5"
+** "NVIC Settings" / "DMA1 Channel 5 Interrupt" -> Enabled, "Premption Priority"=2
+** "NVIC Settings" / "USART2 Interrupt" -> Enabled, "Premption Priority"=2
+* "System Core" / "NVIC"
+** "DMA1 Channel 5 Interrupt" -> Select "Premption Priority" 2
+** "USART2 Interrupt" -> Select "Premption Priority" 2
+* "Middleware" / "LORAWAN"
+** "LoRaWAN Application" / "Application selection" -> "End Node skeleton"
+** "LoRaWAN Application" / "lora_app" / "Transmission duty cycle" -> Select desired send interval in [ms]
+** "LoRaWAN middleware" / "lorawan_conf" / "Enable the context management storage" -> Enable
+** "LoRaWAN middleware" / "lorawan_conf" / "Select the LoRaWAN Link Layer specification version" -> "v1.0.3"
+** "LoRaWAN middleware" / "radio_board_if" / "TCXO support" -> Disable
+** "Platform Settings" / "ADC" -> "ADC:Vrefint Channel", "ADC"
+** "Platform Settings" / "USART" -> "USART:Asynchronous", "USART2"
+** "Platform Settings" / "RTC" -> "RTC:RTC Enabled", "RTC"
+** "LoRaWAN comissioning" / "se-identity" / "Static Device EUI" -> Enable
+** "LoRaWAN comissioning" / "se-identity" / "LoRaWAN device EUI" -> Enter device EUI from module label
+** "LoRaWAN comissioning" / "se-identity" / "App/Join EUI" -> Can be set to all "00", maybe given by join server
+** "LoRaWAN comissioning" / "se-identity" / "Network key" -> Use a generated AppKey from TTN
 
 # Project Manager
 ## Code Generator
 * "Generated Files" / "Generate peripheral initialization as a pair of '.c/.h' files per peripheral" -> Enable
+
 ## Advanced Settings
