@@ -1,8 +1,9 @@
 # RAK3172 LoRaWAN EndNode
-Using STM32CubeIDE (Version 1.9) to build an LoRaWAN EndNode. Some steps have to be made to get a working project.
+Using STM32CubeIDE (Version 1.9) and STMCubeMx to build a LoRaWAN EndNode. Some steps have to be made to get a working project.
 
-> * Start the STM32CubeIDE and create a new project (File -> New -> "STM32 Project"). Select the STM32WLE5CCU processor at the MCU Selector and click "Next".
-> * Enter a project name and click "Finish"
+# Create new project
+* Start the STM32CubeIDE and create a new project (File -> New -> "STM32 Project"). Select the STM32WLE5CCU processor at the MCU Selector and click "Next".
+* Enter a project name and click "Finish"
 
 # User Constants
 * RTC_PREDIV_A -> "((1<<(15-RTC_N_PREDIV_S))-1)"
