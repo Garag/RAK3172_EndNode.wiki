@@ -68,6 +68,7 @@ Using STM32CubeIDE (Version 1.9) and STMCubeMx to build a LoRaWAN EndNode. Some 
 # Project Manager
 ## Code Generator
 * "Generated Files" / "Generate peripheral initialization as a pair of '.c/.h' files per peripheral" -> Enable
+* "HAL Settings" / "Set all free pins as analog (to optimize the power consumption)" -> Enable
 
 ## Advanced Settings / Generated Function Calls
 * "SystemClock_Config", "RCC", Disabled, Disabled
